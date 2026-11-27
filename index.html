@@ -4,108 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Portfolio personal de Leandro Taddeo. Ciberseguridad y proyectos.">
 <title>Leandro Taddeo · Portfolio</title>
-<style>
-  :root { color-scheme: light; --paper:#f4ece2; --ink:#351915; --accent:#a33623; --line:#d9c6b8; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
-  a { color:inherit; text-underline-offset:.25em; }
-  a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
-  .wrap { width:min(86rem, 90%); margin-inline:auto; }
-  header { border-bottom:1px solid var(--line); }
-  nav, footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; padding-block:1rem; }
-  nav a { text-decoration:none; }
-  .links { display:flex; gap:clamp(.8rem,3vw,2rem); flex-wrap:wrap; }
-  .hero { min-height: min(45rem, 85svh); display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:2rem; padding-block:4rem; }
-  .label { display:inline-block; border:1px solid var(--line); border-radius:100px; padding:.2rem .9rem; }
-  h1,h2,h3,p { margin:0; }
-  h1 { font-size:clamp(3.6rem,8vw,8rem); line-height:.87; letter-spacing:-.085em; margin-block:1.5rem; }
-  h1 span { display:block; color:var(--accent); }
-  .intro { max-width:34ch; font-size:1.2rem; }
-  .button { display:inline-block; background:var(--ink); color:var(--paper); border-radius:100px; padding:.65rem 1.15rem; text-decoration:none; margin-top:1.4rem; }
-  .visual { position:relative; min-height:23rem; display:grid; place-items:center; isolation:isolate; }
-  .visual::before { content:""; position:absolute; inset:9% 7%; background:#822e3a; border-radius:43% 49% 31% 35%; rotate:-12deg; z-index:-1; }
-  .screen { width:76%; padding:1.4rem; background:#251917; color:#fff2e6; border:1px solid #61443b; border-radius:1rem; box-shadow:0 24px 42px #481d2552; rotate:-7deg; }
-  .screen b { display:block; font:clamp(1.5rem,4vw,3.25rem)/1.05 Georgia,serif; margin-block:1rem; }
-  .screen span { color:#f5ae95; }
-  .piece { position:absolute; padding:.7rem 1rem; border-radius:.7rem; box-shadow:0 10px 24px #481d2540; font-weight:650; }
-  .top { top:8%; right:2%; rotate:9deg; background:#a33623; color:white; }
-  .bottom { bottom:8%; left:2%; rotate:-8deg; background:#fff8ee; }
-  .section { border-top:1px solid var(--line); padding-block:clamp(2.5rem,7vw,6rem); display:grid; grid-template-columns:1fr 1.3fr; gap:1.5rem; }
-  h2 { font:clamp(2.2rem,5vw,4rem)/1 Georgia,serif; }
-  h3 { font-size:1.65rem; }
-  .project { border:1px solid var(--line); border-radius:1rem; background:#fbf4ec; padding:clamp(1rem,3vw,2rem); }
-  .project p { margin-block:.45rem 1rem; }
-  footer { border-top:1px solid var(--line); }
-  @media (max-width:700px) {
-    .hero,.section { grid-template-columns:1fr; }
-    .hero { padding-block:2.5rem; }
-    .visual { min-height:17rem; }
-  }
-  @media (prefers-reduced-motion:no-preference) {
-    .piece { animation:enter .8s ease-out both; }
-    .bottom { animation-delay:.12s; }
-    @keyframes enter { from { opacity:0; translate:0 1rem; } }
-  }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-</style>
-<style>
-  :root { --panel:#fbf4ec; --muted:#704d41; }
-  :root[data-theme="dark"] { color-scheme:dark; --paper:#1d1918; --ink:#f6e8db; --accent:#ffad93; --line:#594640; --panel:#29211f; --muted:#dbc0b2; }
-  html[lang="es"] [lang="en"], html[lang="en"] [lang="es"] { display:none; }
-  header { position:sticky; top:0; z-index:5; background:var(--paper); }
-  nav { column-gap:1.4rem; }
-  nav .links { margin-left:auto; align-items:center; }
-  .controls { display:flex; gap:.45rem; }
-  .controls button { font:inherit; cursor:pointer; border:1px solid var(--line); border-radius:100px; background:var(--panel); color:var(--ink); min-width:2.6rem; min-height:2.6rem; }
-  button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-  .contact-link { background:var(--ink); color:var(--paper); border-radius:100px; padding:.4rem .85rem; }
-  main [id], main#inicio { scroll-margin-top:var(--header-offset, 7rem); }
-  .stack { position:relative; width:100%; min-height:inherit; display:grid; place-items:center; }
-  .screen { rotate:-4deg; transition:transform .3s; }
-  .screen small { display:block; font: .9rem/1.4 ui-monospace,monospace; color:#ffc5b1; }
-  .screen b { font-family:system-ui,sans-serif; }
-  .tile { z-index:1; text-decoration:none; transition:scale .25s; }
-  .tile:hover,.tile:focus-visible { scale:1.12; }
-  .bottom { color:#351915; }
-  .project { background:var(--panel); }
-  .project-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 16rem),1fr)); gap:1rem; }
-  #proyectos { grid-template-columns:1fr; }
-  .project h3 { overflow-wrap:anywhere; font-size:1.25rem; }
-  .project-cover { min-height:6rem; }
-  .project-cover strong { font-size:1.25rem; }
-  .contact-panel a + a { margin-inline-start:.5rem; }
-  .project:target { outline:2px solid var(--accent); outline-offset:5px; }
-  .project-cover { display:grid; align-content:center; min-height:10rem; padding:1rem; margin-bottom:1rem; background:#313333; color:#fff5e8; border-radius:.65rem; }
-  .project-cover small { font-family:ui-monospace,monospace; color:#ffd0b6; }
-  .areas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-  .areas h3 { font-size:1.25rem; }
-  .areas p,.about p { color:var(--muted); }
-  .about p + p { margin-top:1rem; }
-  .contact-panel { margin-block:3rem; background:#23201e; color:#fff3e7; padding:clamp(1.5rem,6vw,5rem); border-radius:1.5rem; }
-  .contact-panel p { margin-block:1rem; }
-  .contact-panel a { display:inline-block; border:1px solid #a8988d; padding:.5rem 1rem; border-radius:100px; }
-  @media(max-width:700px) {
-    nav { padding-block:.6rem; gap:.5rem; }
-    nav .links { order:3; width:100%; margin:0; justify-content:space-between; gap:.35rem; font-size:.875rem; }
-    .areas { grid-template-columns:1fr; }
-  }
-  @media(prefers-reduced-motion:no-preference) {
-    .tile { animation:drift 3.5s ease-in-out infinite alternate; }
-    .tile.bottom { animation-delay:-2s; }
-    .tile:is(:hover,:focus-visible) { animation-play-state:paused; }
-    @keyframes drift {
-      from { translate:-.45rem -.9rem; rotate:-7deg; }
-      to { translate:.45rem .9rem; rotate:8deg; }
-    }
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
+<script src="portfolio.js" defer></script>
 <body>
 <header>
   <nav class="wrap" aria-label="Principal">
     <a href="#inicio"><strong>Leandro Taddeo</strong></a>
     <div class="links"><a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="#que-hago"><span lang="es">Qué hago</span><span lang="en">What I do</span></a><a href="#sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About</span></a><a class="contact-link" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a></div>
-    <div class="controls"><button id="language" type="button" aria-label="Switch to English">EN</button><button id="theme" type="button" aria-label="Modo oscuro">◐</button></div>
+    <div class="controls"><button id="language" hidden type="button" aria-label="Switch to English">EN</button><button id="theme" hidden type="button" aria-label="Modo oscuro">◐</button></div>
   </nav>
 </header>
 <main id="inicio" class="wrap">
@@ -201,42 +107,5 @@
   </section>
 </main>
 <footer><div class="wrap"><strong>Leandro Taddeo</strong><a href="#inicio"><span lang="es">Volver arriba</span><span lang="en">Back to top</span></a></div></footer>
-<script>
-  const root = document.documentElement;
-  const language = document.querySelector('#language');
-  const theme = document.querySelector('#theme');
-  const header = document.querySelector('header');
-  function preference(key, value) {
-    try {
-      if (value === undefined) return localStorage.getItem(key);
-      localStorage.setItem(key, value);
-    } catch { return null; }
-  }
-  function updateControls() {
-    const english = root.lang === 'en';
-    const dark = root.dataset.theme === 'dark';
-    language.textContent = english ? 'ES' : 'EN';
-    language.setAttribute('aria-label', english ? 'Cambiar a español' : 'Switch to English');
-    theme.setAttribute('aria-label', english ? 'Dark mode' : 'Modo oscuro');
-    theme.setAttribute('aria-pressed', String(dark));
-  }
-  root.lang = preference('portfolio-language') === 'en' ? 'en' : 'es';
-  root.dataset.theme = preference('portfolio-theme') ||
-    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  updateControls();
-  language.addEventListener('click', () => {
-    root.lang = root.lang === 'en' ? 'es' : 'en';
-    preference('portfolio-language', root.lang);
-    updateControls();
-  });
-  theme.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    preference('portfolio-theme', root.dataset.theme);
-    updateControls();
-  });
-  new ResizeObserver(() => {
-    root.style.setProperty('--header-offset', (header.offsetHeight + 12) + 'px');
-  }).observe(header);
-</script>
 </body>
 </html>
